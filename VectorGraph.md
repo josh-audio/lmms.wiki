@@ -21,3 +21,49 @@ Points can be retrieved using myModel.getPoint(index) and can have their interna
 myModel.tryMove(index, x, y) attempts to move a point to a new location. If the requested location is too far in either the x or the y direction, the point will be moved as far as possible.
 
 The graph currently complies with the new UI and is based on the waveshaper design.
+
+The tension value for a connection between two points is always stored in the point after. The first point's tension value isn't used.
+
+----------
+
+# Methods
+
+### If you don't see a method here, it might be inherited from the QWidget class. If there is something missing, please [add it](https://github.com/SecondFlight/lmms/wiki/VectorGraph/_edit)!
+
+```cpp
+float VectorGraph::calculateSample(float input);
+```
+
+Calls `float VectorGraphModel::calculateSample(float input);`.
+
+
+
+```cpp
+VectorGraphPoint * VectorGraphModel::getPoint(int index);
+```
+
+Returns a pointer to the point specified by the given index. This just gets the element at `index` in the `QVector` that stores the points.
+
+```cpp
+int VectorGraphModel::getSectionStartIndex(float input);
+```
+
+Gets the closest point to the left of your input. For example, if there are points at `0`, `0.2`, `0.8` and `1.0` and the input is `0.5`, then the output will be 1, because `0.2` is the closest number to the left of `0.5`.
+
+```cpp
+float VectorGraphModel::calculateSectionSample(float input, int sectionStartIndex);
+```
+
+Used internally, but documented here in case someone needs to modify it.
+
+The graph delegates its processing into sections. Take the following graph:
+
+![A graph divided into three sections](https://i.imgur.com/Sd6WDiu.png)
+
+This graph is divided into three sections. The way this is processed is most easily explained by example. Say your x value input is on the first gridline. If you follow the grid up to the graph line and then over to the left, you'll see that the corresponding y value is 5 grid lines up.
+
+Here's how the value is calculated: `calculateSample` scales and shifts the input so that all the inputs between the left and right points of the section fall between 0 and 1. So for our example, the input would be multiplied by about 3, since the section takes up 1/3 of the full width of the graph. The input would not be shifted since it already starts at 0. If the input was in the second section, it would need to be shifted left (in the negative direction) before it was multiplied. Once the input is shifted, `calculateSample` passes it along to `calculateSectionSample` along with the index of the start point for that section.
+
+`calculateSectionSample` treats its section as if it were a whole graph. This simplifies the math immensely. The math is the same, regardless of where the start and end points are. The only variables are the tension, the tension type, and the scaled input value.
+
+The output is scaled in a similar way, but in reverse this time. Because our graph section takes up about half of the full output window, the result from `calculateSectionSample` must be multiplied by 1/2 to get it between 0 and 1/2. If the desired output range didn't start at 0, then we would also have to shift the output up (in the positive direction). Section 2 is another example where this would be necessary.
