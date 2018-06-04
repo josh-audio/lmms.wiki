@@ -30,13 +30,15 @@ The tension value for a connection between two points is always stored in the po
 
 ### If you don't see a method here, it might be inherited from the QWidget class. If there is something missing, please [add it](https://github.com/SecondFlight/lmms/wiki/VectorGraph/_edit)!
 
+----------
+
 ```cpp
 float VectorGraph::calculateSample(float input);
 ```
 
 Calls `float VectorGraphModel::calculateSample(float input);`.
 
-
+----------
 
 ```cpp
 VectorGraphPoint * VectorGraphModel::getPoint(int index);
@@ -44,11 +46,15 @@ VectorGraphPoint * VectorGraphModel::getPoint(int index);
 
 Returns a pointer to the point specified by the given index. This just gets the element at `index` in the `QVector` that stores the points.
 
+----------
+
 ```cpp
 int VectorGraphModel::getSectionStartIndex(float input);
 ```
 
 Gets the closest point to the left of your input. For example, if there are points at `0`, `0.2`, `0.8` and `1.0` and the input is `0.5`, then the output will be 1, because `0.2` is the closest number to the left of `0.5`.
+
+----------
 
 ```cpp
 float VectorGraphModel::calculateSectionSample(float input, int sectionStartIndex);
@@ -67,3 +73,49 @@ Here's how the value is calculated: `calculateSample` scales and shifts the inpu
 `calculateSectionSample` treats its section as if it were a whole graph. This simplifies the math immensely. The math is the same, regardless of where the start and end points are. The only variables are the tension, the tension type, and the scaled input value.
 
 The output is scaled in a similar way, but in reverse this time. Because our graph section takes up about half of the full output window, the result from `calculateSectionSample` must be multiplied by 1/2 to get it between 0 and 1/2. If the desired output range didn't start at 0, then we would also have to shift the output up (in the positive direction). Section 2 is another example where this would be necessary.
+
+----------
+
+```cpp
+float VectorGraphModel::calculateSample(float input);
+```
+
+Takes a 0 to 1 x input and calculates the corresponding y output. `calcualteSectionSample` above for a more detailed explanation.
+
+----------
+
+```cpp
+void VectorGraphModel::insertPointAfter(int index, VectorGraphPoint point);
+```
+
+Inserts the given point after the given index. This method ignores the rules about where a point can go, so use caution! This is meant to be used with `getSectionStartIndex`.
+
+----------
+
+```cpp
+void VectorGraphModel::tryMove(int index, float x, float y);
+```
+
+Moves the point at the given index to a new location, if possible. If the requested location is out of bounds or will cause the points to be out of order, the point will be moved as far as it can go without going out of bounds.
+
+----------
+
+```cpp
+int VectorGraphModel::getPointIndexFromCoords(int x, int y, int canvasWidth, int canvasHeight);
+```
+
+Gets the index of a point from the given coordinates. The coordinates must within the circle drawn for the point as defined by `getPointSize()`, a method defined in the header which returns a hard-coded value.
+
+----------
+
+```cpp
+int VectorGraphModel::getTensionHandleIndexFromCoords(int x, int y, int canvasWidth, int canvasHeight);
+```
+
+Gets the index of a tension handle from the given coordinates. The coordinates must within the circle drawn for the tension handle as defined by `getTensionHandleSize()`, a method defined in the header which returns a hard-coded value.
+
+----------
+
+----------
+
+----------
