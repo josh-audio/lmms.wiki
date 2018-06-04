@@ -109,13 +109,34 @@ Gets the index of a point from the given coordinates. The coordinates must withi
 ----------
 
 ```cpp
-int VectorGraphModel::getTensionHandleIndexFromCoords(int x, int y, int canvasWidth, int canvasHeight);
+int VectorGraphModel::getPointIndexFromTensionHandleCoords(int x, int y, int canvasWidth, int canvasHeight);
 ```
 
-Gets the index of a tension handle from the given coordinates. The coordinates must within the circle drawn for the tension handle as defined by `getTensionHandleSize()`, a method defined in the header which returns a hard-coded value.
+Gets the index of the point after a tension handle given by the coordinates. The coordinates must within the circle drawn for the tension handle as defined by `getTensionHandleSize()`, a method defined in the header which returns a hard-coded value.
 
 ----------
 
-----------
+```cpp
+void VectorGraphModel::deletePoint(int index);
+```
+
+Deletes the point at the given index.
 
 ----------
+
+```cpp
+void VectorGraphModel::setTensionTypeOnPoint(int index, VectorGraph::TensionType type)
+```
+
+Sets the tension type of a point. A point's tension type will affect the line before it.
+
+----------
+
+```cpp
+void VectorGraphPoint::lockX();
+void VectorGraphPoint::lockY();
+void VectorGraphPoint::unlockX();
+void VectorGraphPoint::unlockY();
+```
+
+Locks or unlocks the point. Intended for key modifiers. Use `permaLock` and `permaUnlock` for anything that shouldn't be able to move at all.
