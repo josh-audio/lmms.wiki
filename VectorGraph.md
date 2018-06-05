@@ -24,8 +24,6 @@ The graph currently complies with the new UI and is based on the waveshaper desi
 
 The tension value for a connection between two points is always stored in the point after. The first point's tension value isn't used.
 
-----------
-
 # Methods
 
 ### If you don't see a method here, it might be inherited from the QWidget class. If there is something missing, please [add it](https://github.com/SecondFlight/lmms/wiki/VectorGraph/_edit)!
