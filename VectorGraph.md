@@ -78,7 +78,7 @@ The output is scaled in a similar way, but in reverse this time. Because our gra
 float VectorGraphModel::calculateSample(float input);
 ```
 
-Takes a 0 to 1 x input and calculates the corresponding y output. `calcualteSectionSample` above for a more detailed explanation.
+Takes a 0 to 1 x input and calculates the corresponding y output. See `calcualteSectionSample` above for a more detailed explanation.
 
 ----------
 
